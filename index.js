@@ -5,6 +5,7 @@ const { MongoClient, ServerApiVersion, ObjectId } = require("mongodb");
 const app = express();
 // const admin = require("firebase-admin");
 const port = process.env.PORT || 3000;
+const serverless = require("serverless-http");
 
 //middle wire
 app.use(cors());
@@ -155,6 +156,9 @@ async function run() {
 }
 run().catch(console.dir);
 
-app.listen(port, () => {
-  console.log(`Simple app listening on port ${port}`);
-});
+// app.listen(port, () => {
+//   console.log(`Simple app listening on port ${port}`);
+// });
+
+// Export for Vercel
+module.exports = serverless(app);
